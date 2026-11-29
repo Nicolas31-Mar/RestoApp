@@ -1,0 +1,24 @@
+<%@ page pageEncoding="UTF-8" %>
+<header class="topbar">
+    <button aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menú" class="icon-button menu-toggle" data-toggle-menu="" type="button">
+        <svg aria-hidden="true" class="icon">
+            <use href="<%= ruta %>/assets/img/icons.svg#menu">
+            </use>
+        </svg>
+    </button>
+    <div class="app-breadcrumb">
+        <strong>Local principal</strong>
+        <span aria-hidden="true">/</span>
+        <span>
+            <%= titulo %>
+        </span>
+    </div>
+    <div class="user-menu">
+        <span class="demo-label">Demostración</span>
+        <span aria-hidden="true" class="avatar">AT</span>
+        <div>
+            <strong>Ana Torres</strong>
+            <small>Administrador</small>
+        </div>
+    </div>
+</header>

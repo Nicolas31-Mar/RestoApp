@@ -1,0 +1,40 @@
+# Archivos generados al compilar o empaquetar el proyecto.
+/build/
+/target/
+/bin/
+*.class
+*.war
+*.ear
+
+# Workspace y configuraciones personales del entorno de desarrollo.
+# .project, .classpath y .settings sí se versionan para importar en Eclipse.
+.metadata/
+.recommenders/
+.externalToolBuilders/
+/Servers/
+/RemoteSystemsTempFiles/
+/.idea/
+/.vscode/
+
+# Archivos de ejecución, pruebas y temporales.
+/logs/
+/work/
+/temp/
+/tmp/
+/output/
+*.log
+*.tmp
+*.bak
+*~
+
+# Credenciales y configuración local. Los ejemplos sin secretos sí se suben.
+.env
+.env.*
+!.env.example
+/src/main/resources/database-local.properties
+/src/main/resources/application-local.properties
+
+# Archivos creados por el sistema operativo.
+.DS_Store
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,67 @@
+[
+  {
+    "view": "login",
+    "title": "Iniciar sesión",
+    "path": "src/main/webapp/login.jsp"
+  },
+  {
+    "view": "inicio",
+    "title": "Inicio",
+    "path": "src/main/webapp/inicio.jsp"
+  },
+  {
+    "view": "platos",
+    "title": "Platos",
+    "path": "src/main/webapp/platos.jsp"
+  },
+  {
+    "view": "mesas",
+    "title": "Mesas",
+    "path": "src/main/webapp/mesas.jsp"
+  },
+  {
+    "view": "usuarios",
+    "title": "Personal",
+    "path": "src/main/webapp/usuarios.jsp"
+  },
+  {
+    "view": "atencion-mesas",
+    "title": "Atención de mesas",
+    "path": "src/main/webapp/atencion-mesas.jsp"
+  },
+  {
+    "view": "pedido",
+    "title": "Registrar y revisar pedido",
+    "path": "src/main/webapp/pedido.jsp"
+  },
+  {
+    "view": "cocina",
+    "title": "Cocina y entrega",
+    "path": "src/main/webapp/cocina.jsp"
+  },
+  {
+    "view": "cobro",
+    "title": "Cobrar pedido",
+    "path": "src/main/webapp/cobro.jsp"
+  },
+  {
+    "view": "consulta-pedidos",
+    "title": "Consulta de pedidos",
+    "path": "src/main/webapp/consulta-pedidos.jsp"
+  },
+  {
+    "view": "consulta-consumo",
+    "title": "Consulta de consumo por mesa",
+    "path": "src/main/webapp/consulta-consumo.jsp"
+  },
+  {
+    "view": "reporte-ventas",
+    "title": "Reporte de ventas",
+    "path": "src/main/webapp/reporte-ventas.jsp"
+  },
+  {
+    "view": "reporte-productos",
+    "title": "Productos más vendidos",
+    "path": "src/main/webapp/reporte-productos.jsp"
+  }
+]

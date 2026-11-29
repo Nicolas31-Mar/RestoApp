@@ -1,0 +1,15 @@
+<%@ page pageEncoding="UTF-8" %>
+<div aria-live="polite" class="app-toast" hidden="hidden" id="app-toast" role="status">
+    <span></span>
+    <button aria-label="Cerrar aviso" type="button">×</button>
+</div>
+<dialog aria-describedby="confirm-description" aria-labelledby="confirm-title" class="confirm-dialog" id="confirm-dialog">
+    <form method="dialog">
+        <h2 id="confirm-title">Confirmar acción</h2>
+        <p id="confirm-description"></p>
+        <div class="button-row">
+            <button class="btn btn-secondary" value="cancel">Cancelar</button>
+            <button class="btn btn-primary" id="confirm-action" value="confirm">Confirmar</button>
+        </div>
+    </form>
+</dialog>

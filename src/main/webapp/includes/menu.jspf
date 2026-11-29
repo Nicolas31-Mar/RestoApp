@@ -1,0 +1,106 @@
+<%@ page pageEncoding="UTF-8" %>
+<aside aria-label="Navegación principal" class="sidebar" id="sidebar">
+    <a aria-label="restaurApp, inicio" class="brand" href="<%= ruta %>/inicio.jsp">
+        restaur<span>App</span>
+    </a>
+    <p class="brand-caption">Gestión del restaurante</p>
+    <nav aria-label="Módulos" class="nav nav-pills flex-column nav-list">
+        <a aria-current="<%= pagina.equals("inicio") ? "page" : "false" %>" class="nav-link <%= pagina.equals("inicio") ? "active" : "" %>" href="<%= ruta %>/inicio.jsp">
+            <svg aria-hidden="true" class="icon">
+                <use href="<%= ruta %>/assets/img/icons.svg#home">
+                </use>
+            </svg>
+            <span>Inicio</span>
+        </a>
+        <a aria-current="<%= pagina.equals("atencion-mesas") ? "page" : "false" %>" class="nav-link <%= pagina.equals("atencion-mesas") ? "active" : "" %>" href="<%= ruta %>/atencion-mesas.jsp">
+            <svg aria-hidden="true" class="icon">
+                <use href="<%= ruta %>/assets/img/icons.svg#table">
+                </use>
+            </svg>
+            <span>Atención de mesas</span>
+        </a>
+        <a aria-current="<%= pagina.equals("pedido") ? "page" : "false" %>" class="nav-link <%= pagina.equals("pedido") ? "active" : "" %>" href="<%= ruta %>/pedido.jsp">
+            <svg aria-hidden="true" class="icon">
+                <use href="<%= ruta %>/assets/img/icons.svg#receipt">
+                </use>
+            </svg>
+            <span>Registrar pedido</span>
+        </a>
+        <a aria-current="<%= pagina.equals("cocina") ? "page" : "false" %>" class="nav-link <%= pagina.equals("cocina") ? "active" : "" %>" href="<%= ruta %>/cocina.jsp">
+            <svg aria-hidden="true" class="icon">
+                <use href="<%= ruta %>/assets/img/icons.svg#fire">
+                </use>
+            </svg>
+            <span>Cocina y entrega</span>
+        </a>
+        <a aria-current="<%= pagina.equals("cobro") ? "page" : "false" %>" class="nav-link <%= pagina.equals("cobro") ? "active" : "" %>" href="<%= ruta %>/cobro.jsp">
+            <svg aria-hidden="true" class="icon">
+                <use href="<%= ruta %>/assets/img/icons.svg#receipt">
+                </use>
+            </svg>
+            <span>Cobrar pedido</span>
+        </a>
+        <a aria-current="<%= pagina.equals("platos") ? "page" : "false" %>" class="nav-link <%= pagina.equals("platos") ? "active" : "" %>" href="<%= ruta %>/platos.jsp">
+            <svg aria-hidden="true" class="icon">
+                <use href="<%= ruta %>/assets/img/icons.svg#dish">
+                </use>
+            </svg>
+            <span>Platos</span>
+        </a>
+        <a aria-current="<%= pagina.equals("mesas") ? "page" : "false" %>" class="nav-link <%= pagina.equals("mesas") ? "active" : "" %>" href="<%= ruta %>/mesas.jsp">
+            <svg aria-hidden="true" class="icon">
+                <use href="<%= ruta %>/assets/img/icons.svg#table">
+                </use>
+            </svg>
+            <span>Mesas</span>
+        </a>
+        <a aria-current="<%= pagina.equals("usuarios") ? "page" : "false" %>" class="nav-link <%= pagina.equals("usuarios") ? "active" : "" %>" href="<%= ruta %>/usuarios.jsp">
+            <svg aria-hidden="true" class="icon">
+                <use href="<%= ruta %>/assets/img/icons.svg#user">
+                </use>
+            </svg>
+            <span>Personal</span>
+        </a>
+        <a aria-current="<%= pagina.equals("consulta-pedidos") ? "page" : "false" %>" class="nav-link <%= pagina.equals("consulta-pedidos") ? "active" : "" %>" href="<%= ruta %>/consulta-pedidos.jsp">
+            <svg aria-hidden="true" class="icon">
+                <use href="<%= ruta %>/assets/img/icons.svg#search">
+                </use>
+            </svg>
+            <span>Consulta de pedidos</span>
+        </a>
+        <a aria-current="<%= pagina.equals("consulta-consumo") ? "page" : "false" %>" class="nav-link <%= pagina.equals("consulta-consumo") ? "active" : "" %>" href="<%= ruta %>/consulta-consumo.jsp">
+            <svg aria-hidden="true" class="icon">
+                <use href="<%= ruta %>/assets/img/icons.svg#search">
+                </use>
+            </svg>
+            <span>Consumo por mesa</span>
+        </a>
+        <a aria-current="<%= pagina.equals("reporte-ventas") ? "page" : "false" %>" class="nav-link <%= pagina.equals("reporte-ventas") ? "active" : "" %>" href="<%= ruta %>/reporte-ventas.jsp">
+            <svg aria-hidden="true" class="icon">
+                <use href="<%= ruta %>/assets/img/icons.svg#chart">
+                </use>
+            </svg>
+            <span>Reporte de ventas</span>
+        </a>
+        <a aria-current="<%= pagina.equals("reporte-productos") ? "page" : "false" %>" class="nav-link <%= pagina.equals("reporte-productos") ? "active" : "" %>" href="<%= ruta %>/reporte-productos.jsp">
+            <svg aria-hidden="true" class="icon">
+                <use href="<%= ruta %>/assets/img/icons.svg#chart">
+                </use>
+            </svg>
+            <span>Productos vendidos</span>
+        </a>
+    </nav>
+    <div class="sidebar-bottom">
+        <strong>Local principal</strong>
+        <span>Servicio de almuerzo</span>
+        <a class="nav-link" data-logout="" href="<%= ruta %>/login.jsp">
+            <svg aria-hidden="true" class="icon">
+                <use href="<%= ruta %>/assets/img/icons.svg#logout">
+                </use>
+            </svg>
+            <span>Cerrar sesión</span>
+        </a>
+    </div>
+</aside>
+<button aria-label="Cerrar menú" class="sidebar-shade" data-close-menu="" hidden="hidden" type="button">
+</button>
