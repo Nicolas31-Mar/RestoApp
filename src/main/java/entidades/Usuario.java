@@ -3,19 +3,18 @@ package entidades;
 public class Usuario {
     private int id;
     private String nombre;
+    private String apellidos;
     private String correo;
-    private String claveHash;
     private String rol;
     private boolean activo;
 
     public Usuario() {
     }
 
-    // El id lo asignará MySQL al registrar el dato.
-    public Usuario(String nombre, String correo, String claveHash, String rol, boolean activo) {
+    public Usuario(String nombre, String correo, String apellidos, String rol, boolean activo) {
         this.nombre = nombre;
+        this.apellidos = apellidos;
         this.correo = correo;
-        this.claveHash = claveHash;
         this.rol = rol;
         this.activo = activo;
     }
@@ -44,12 +43,12 @@ public class Usuario {
         this.correo = correo;
     }
 
-    public String getClaveHash() {
-        return claveHash;
+    public String getApellidos() {
+        return apellidos;
     }
 
-    public void setClaveHash(String claveHash) {
-        this.claveHash = claveHash;
+    public void setApellidos(String apellidos) {
+        this.apellidos = apellidos;
     }
 
     public String getRol() {

@@ -5,7 +5,7 @@
     String vista = request.getParameter("vista");
     if (vista == null || vista.isBlank()) vista = "login";
     Set<String> vistas = Set.of("login", "inicio", "platos", "mesas", "usuarios",
-        "atencion-mesas", "pedido", "cocina", "cobro", "consulta-pedidos",
+        "atencion-mesas", "pedido", "cocina", "cobro", "consultas", "reportes", "consulta-pedidos",
         "consulta-consumo", "reporte-ventas", "reporte-productos");
     if (!vistas.contains(vista)) {
         response.sendError(404, "Vista no encontrada");

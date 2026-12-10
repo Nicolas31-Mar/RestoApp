@@ -12,7 +12,6 @@ public class DetallePedido {
     public DetallePedido() {
     }
 
-    // El id lo asignará MySQL al registrar el dato.
     public DetallePedido(int idPedido, int idPlato, int cantidad, BigDecimal precioUnitario) {
         this.idPedido = idPedido;
         this.idPlato = idPlato;

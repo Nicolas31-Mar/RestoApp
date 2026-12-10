@@ -61,33 +61,19 @@
             </svg>
             <span>Personal</span>
         </a>
-        <a aria-current="<%= pagina.equals("consulta-pedidos") ? "page" : "false" %>" class="nav-link <%= pagina.equals("consulta-pedidos") ? "active" : "" %>" href="<%= ruta %>/consulta-pedidos.jsp">
+        <a aria-current="<%= pagina.equals("consultas") ? "page" : "false" %>" class="nav-link <%= pagina.equals("consultas") ? "active" : "" %>" href="<%= ruta %>/consultas.jsp">
             <svg aria-hidden="true" class="icon">
                 <use href="<%= ruta %>/assets/img/icons.svg#search">
                 </use>
             </svg>
-            <span>Consulta de pedidos</span>
+            <span>Consultas</span>
         </a>
-        <a aria-current="<%= pagina.equals("consulta-consumo") ? "page" : "false" %>" class="nav-link <%= pagina.equals("consulta-consumo") ? "active" : "" %>" href="<%= ruta %>/consulta-consumo.jsp">
-            <svg aria-hidden="true" class="icon">
-                <use href="<%= ruta %>/assets/img/icons.svg#search">
-                </use>
-            </svg>
-            <span>Consumo por mesa</span>
-        </a>
-        <a aria-current="<%= pagina.equals("reporte-ventas") ? "page" : "false" %>" class="nav-link <%= pagina.equals("reporte-ventas") ? "active" : "" %>" href="<%= ruta %>/reporte-ventas.jsp">
+        <a aria-current="<%= pagina.equals("reportes") ? "page" : "false" %>" class="nav-link <%= pagina.equals("reportes") ? "active" : "" %>" href="<%= ruta %>/reportes.jsp">
             <svg aria-hidden="true" class="icon">
                 <use href="<%= ruta %>/assets/img/icons.svg#chart">
                 </use>
             </svg>
-            <span>Reporte de ventas</span>
-        </a>
-        <a aria-current="<%= pagina.equals("reporte-productos") ? "page" : "false" %>" class="nav-link <%= pagina.equals("reporte-productos") ? "active" : "" %>" href="<%= ruta %>/reporte-productos.jsp">
-            <svg aria-hidden="true" class="icon">
-                <use href="<%= ruta %>/assets/img/icons.svg#chart">
-                </use>
-            </svg>
-            <span>Productos vendidos</span>
+            <span>Reportes</span>
         </a>
     </nav>
     <div class="sidebar-bottom">

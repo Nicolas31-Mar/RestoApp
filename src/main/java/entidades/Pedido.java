@@ -13,7 +13,6 @@ public class Pedido {
     public Pedido() {
     }
 
-    // El id lo asignará MySQL al registrar el dato.
     public Pedido(int idMesa, int idUsuario, LocalDateTime fecha, String estado, String observacion) {
         this.idMesa = idMesa;
         this.idUsuario = idUsuario;

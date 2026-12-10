@@ -15,7 +15,6 @@ public class Pago {
     public Pago() {
     }
 
-    // El id lo asignará MySQL al registrar el dato.
     public Pago(int idPedido, LocalDateTime fecha, String metodo, BigDecimal importe, BigDecimal recibido, BigDecimal vuelto) {
         this.idPedido = idPedido;
         this.fecha = fecha;

@@ -46,10 +46,20 @@
                 <div class="login-box">
                     <h2>Bienvenido de nuevo</h2>
                     <p>Ingresa para comenzar el servicio.</p>
-                    <!-- FORMULARIO -->
-                    <form action="<%= ruta %>/inicio.jsp" id="login-form" method="post">
+                    
+                    
+                    <form action="<%= request.getContextPath() %>/LoginServlet" id="login-form" method="post">
+                    
+                    	<% if (request.getAttribute("mensaje") != null) { %>
+
+    						<div class="alert alert-danger" role="alert">
+    						    <%= request.getAttribute("mensaje") %>
+    						</div>
+
+						<% } %>
+						
                         <div class="field mb-3">
-                            <label class="form-label" for="email">Correo electrónico</label>
+                            <label class="form-label" fo	="email">Correo electrónico</label>
                             <input autocomplete="username" class="form-control" id="email" maxlength="120" name="email" required="required" type="email" value="ana@restaurapp.pe">
                         </div>
                         <div class="field mb-3">
