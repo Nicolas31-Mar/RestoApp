@@ -45,23 +45,13 @@
     "path": "src/main/webapp/cobro.jsp"
   },
   {
-    "view": "consulta-pedidos",
-    "title": "Consulta de pedidos",
-    "path": "src/main/webapp/consulta-pedidos.jsp"
+    "view": "consultas",
+    "title": "Consultas",
+    "path": "src/main/webapp/consultas.jsp"
   },
   {
-    "view": "consulta-consumo",
-    "title": "Consulta de consumo por mesa",
-    "path": "src/main/webapp/consulta-consumo.jsp"
-  },
-  {
-    "view": "reporte-ventas",
-    "title": "Reporte de ventas",
-    "path": "src/main/webapp/reporte-ventas.jsp"
-  },
-  {
-    "view": "reporte-productos",
-    "title": "Productos más vendidos",
-    "path": "src/main/webapp/reporte-productos.jsp"
+    "view": "reportes",
+    "title": "Reportes",
+    "path": "src/main/webapp/reportes.jsp"
   }
 ]

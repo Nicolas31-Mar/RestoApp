@@ -2,6 +2,7 @@
 // Se conserva el formato de los datos guardados para no perder la demo anterior.
 
 var paginaActual = document.body.getAttribute("data-page");
+var seccionActual = document.body.getAttribute("data-section") || "";
 var rutaProyecto = document.body.getAttribute("data-context") || "";
 var claveDatos = "restaurApp.demo.v1";
 var datos = cargarDatos();
@@ -352,15 +353,6 @@ function iniciarControlesComunes() {
     } catch (error) {
         // Este aviso entre páginas es opcional.
     }
-    if (paginaActual === "login") {
-        document.getElementById("login-form").onsubmit = function (evento) {
-            evento.preventDefault();
-            if (this.reportValidity()) {
-                document.getElementById("password").value = "";
-                irAPagina("inicio");
-            }
-        };
-    }
 }
 
 // PANTALLA DE INICIO
@@ -617,8 +609,29 @@ function iniciarMantenimiento() {
 // CONSULTAS Y REPORTES
 
 function iniciarFechas() {
-    document.getElementById("desde").value = fechaHoy();
-    document.getElementById("hasta").value = fechaHoy();
+    var parametros = new URLSearchParams(window.location.search);
+    document.getElementById("desde").value = parametros.get("desde") || fechaHoy();
+    document.getElementById("hasta").value = parametros.get("hasta") || fechaHoy();
+}
+
+// Las pestañas abren otra sección de la misma JSP y conservan los filtros.
+function iniciarPestanasModulo() {
+    var enlaces = document.querySelectorAll("[data-module-tab]");
+    for (var i = 0; i < enlaces.length; i++) {
+        enlaces[i].onclick = function () {
+            var anteriores = new URLSearchParams(window.location.search);
+            var parametros = {tipo: this.getAttribute("data-module-tab")};
+            var campos = ["desde", "hasta", "mesa", "estado"];
+            for (var c = 0; c < campos.length; c++) {
+                var campo = document.getElementById(campos[c]);
+                var valor = campo ? campo.value : anteriores.get(campos[c]);
+                if (valor) { parametros[campos[c]] = valor; }
+            }
+            var mesa = document.getElementById("consume-table");
+            if (mesa) { parametros.mesa = mesa.value; }
+            this.href = crearRuta(paginaActual, parametros);
+        };
+    }
 }
 
 function validarFechas() {
@@ -640,6 +653,9 @@ function estaEnPeriodo(fecha) {
 function iniciarConsultaPedidos() {
     iniciarFechas();
     llenarMesas(document.getElementById("mesa"), true);
+    var parametros = new URLSearchParams(window.location.search);
+    document.getElementById("mesa").value = parametros.get("mesa") || "";
+    document.getElementById("estado").value = parametros.get("estado") || "";
     function consultarPedidos(evento) {
         if (evento) { evento.preventDefault(); }
         if (!validarFechas()) { return; }
@@ -657,7 +673,8 @@ function iniciarConsultaPedidos() {
             filas = filas + "<tr><td>" + codigoPedido(pedido) + "</td><td>" + textoSeguro(formatoFecha(pedido.createdAt))
                 + "</td><td>" + textoSeguro(nombreMesa(pedido.tableId)) + "</td><td>" + etiquetaEstado(pedido.status)
                 + '</td><td class="numeric">' + formatoSoles(calcularTotal(pedido)) + "</td><td>"
-                + enlaceAccion("consulta-consumo", "Ver consumo", {pedido: pedido.id, mesa: pedido.tableId}) + "</td></tr>";
+                + enlaceAccion("consultas", "Ver consumo", {tipo: "consumo", pedido: pedido.id, mesa: pedido.tableId,
+                    desde: document.getElementById("desde").value, hasta: document.getElementById("hasta").value, estado: estado}) + "</td></tr>";
         }
         if (!filas) { filas = filaVacia(6, "No hay pedidos con estos filtros", "Cambia el periodo, la mesa o el estado."); }
         document.getElementById("query-orders").innerHTML = filas;
@@ -745,7 +762,7 @@ function iniciarReportes() {
         var desde = new Date(document.getElementById("desde").value + "T12:00:00").toLocaleDateString("es-PE");
         var hasta = new Date(document.getElementById("hasta").value + "T12:00:00").toLocaleDateString("es-PE");
         document.getElementById("report-period").textContent = "Periodo: " + desde + " al " + hasta + " · Local principal · Importes en soles";
-        if (paginaActual === "reporte-ventas") {
+        if (seccionActual === "ventas") {
             mostrarReporteVentas(ventas, total);
         } else {
             mostrarReporteProductos(ventas, total);
@@ -826,6 +843,12 @@ guardarDatos();
 iniciarControlesComunes();
 if (paginaActual === "inicio") { mostrarInicio(); }
 if (paginaActual === "platos" || paginaActual === "mesas" || paginaActual === "usuarios") { iniciarMantenimiento(); }
-if (paginaActual === "consulta-pedidos") { iniciarConsultaPedidos(); }
-if (paginaActual === "consulta-consumo") { iniciarConsultaConsumo(); }
-if (paginaActual === "reporte-ventas" || paginaActual === "reporte-productos") { iniciarReportes(); }
+if (paginaActual === "consultas") {
+    if (seccionActual === "consumo") { iniciarConsultaConsumo(); }
+    else { iniciarConsultaPedidos(); }
+    iniciarPestanasModulo();
+}
+if (paginaActual === "reportes") {
+    iniciarReportes();
+    iniciarPestanasModulo();
+}

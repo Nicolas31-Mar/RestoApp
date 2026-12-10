@@ -10,7 +10,6 @@ public class Mesa {
     public Mesa() {
     }
 
-    // El id lo asignará MySQL al registrar el dato.
     public Mesa(String nombre, String zona, int capacidad, boolean activo) {
         this.nombre = nombre;
         this.zona = zona;

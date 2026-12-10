@@ -8,18 +8,15 @@ public class Plato {
     private String nombre;
     private String categoria;
     private BigDecimal precio;
-    private boolean disponible;
     private boolean activo;
 
     public Plato() {
     }
 
-    public Plato(String nombre, String categoria, BigDecimal precio,
-                 boolean disponible, boolean activo) {
+    public Plato(String nombre, String categoria, BigDecimal precio, boolean activo) {
         this.nombre = nombre;
         this.categoria = categoria;
         this.precio = precio;
-        this.disponible = disponible;
         this.activo = activo;
     }
 
@@ -53,14 +50,6 @@ public class Plato {
 
     public void setPrecio(BigDecimal precio) {
         this.precio = precio;
-    }
-
-    public boolean isDisponible() {
-        return disponible;
-    }
-
-    public void setDisponible(boolean disponible) {
-        this.disponible = disponible;
     }
 
     public boolean isActivo() {
