@@ -1,6 +1,7 @@
 package entidades;
 
 import java.time.LocalDateTime;
+import java.math.BigDecimal;
 
 public class Pedido {
     private int id;
@@ -9,6 +10,8 @@ public class Pedido {
     private LocalDateTime fecha;
     private String estado;
     private String observacion;
+    private String nombreMesa;
+    private BigDecimal total;
 
     public Pedido() {
     }
@@ -67,5 +70,21 @@ public class Pedido {
 
     public void setObservacion(String observacion) {
         this.observacion = observacion;
+    }
+    
+    public String getNombreMesa() {
+        return nombreMesa;
+    }
+
+    public void setNombreMesa(String nombreMesa) {
+        this.nombreMesa = nombreMesa;
+    }
+
+    public BigDecimal getTotal() {
+        return total;
+    }
+
+    public void setTotal(BigDecimal total) {
+        this.total = total;
     }
 }

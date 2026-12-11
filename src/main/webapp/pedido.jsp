@@ -17,7 +17,6 @@
 </head>
 <body data-page="<%= pagina %>" data-context="<%= ruta %>">
     <a class="skip-link" href="#main">Saltar al contenido</a>
-    <noscript><p class="alert alert-warning m-3">Activa JavaScript para utilizar la demostración.</p></noscript>
     <%@ include file="includes/menu.jspf" %>
     <div class="app-main">
         <%@ include file="includes/encabezado.jspf" %>
@@ -25,6 +24,9 @@
             <div class="page-heading">
                 <h1>Registrar y revisar pedido</h1>
                 <p>Agrega productos y revisa el consumo antes de enviarlo a cocina.</p>
+            </div>
+            <div class="alert alert-info" role="status">
+                Este módulo todavía no está habilitado.
             </div>
             <div class="notice notice-info alert alert-info" hidden="hidden" id="order-notice">
             </div>
@@ -43,7 +45,7 @@
                     <input class="form-control" id="quantity" max="99" min="1" name="quantity" required="required" step="1" type="number" value="1">
                 </div>
                 <div class="col-auto">
-                    <button class="btn btn-primary" id="add-item" type="submit">Agregar</button>
+                    <button class="btn btn-primary" id="add-item" type="submit" disabled="disabled">Agregar</button>
                 </div>
                 <div class="col-auto">
                     <a class="btn btn-secondary" href="<%= ruta %>/atencion-mesas.jsp">
@@ -79,7 +81,7 @@
                 <div class="total-block col-12 col-lg-5">
                     <span>Total del pedido</span>
                     <strong id="order-total">S/ 0.00</strong>
-                    <button class="btn btn-primary" id="save-order" type="button">
+                    <button class="btn btn-primary" id="save-order" type="button" disabled="disabled">
                         Guardar y enviar a cocina
                         <svg aria-hidden="true" class="icon">
                             <use href="<%= ruta %>/assets/img/icons.svg#arrow">
@@ -93,14 +95,12 @@
         </main>
         <footer class="page-footer">
             <span>restaurApp · Gestión del restaurante</span>
-            <span>Datos de ejemplo guardados en este navegador</span>
+            <span>Acciones pendientes de habilitación</span>
         </footer>
     </div>
 
     <%@ include file="includes/avisos.jspf" %>
-    <!-- JavaScript de la demostración: los datos aún se guardan en el navegador. -->
     <script src="<%= ruta %>/assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
-    <script src="<%= ruta %>/assets/js/app.js"></script>
-    <script src="<%= ruta %>/assets/js/pedidos.js"></script>
+    <script src="<%= ruta %>/assets/js/comun.js?v=20261210-3"></script>
 </body>
 </html>

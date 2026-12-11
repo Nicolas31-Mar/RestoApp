@@ -17,7 +17,6 @@
 </head>
 <body data-page="<%= pagina %>" data-context="<%= ruta %>">
     <a class="skip-link" href="#main">Saltar al contenido</a>
-    <noscript><p class="alert alert-warning m-3">Activa JavaScript para utilizar la demostración.</p></noscript>
     <%@ include file="includes/menu.jspf" %>
     <div class="app-main">
         <%@ include file="includes/encabezado.jspf" %>
@@ -25,6 +24,9 @@
             <div class="page-heading">
                 <h1>Mesas</h1>
                 <p>Registra, consulta, edita y desactiva desde esta misma pantalla.</p>
+            </div>
+            <div class="alert alert-info" role="status">
+                Este módulo todavía no está habilitado.
             </div>
             <div class="row g-4">
                 <div class="col-md-4">
@@ -61,15 +63,15 @@
                             </div>
                             <p class="form-error alert alert-danger" hidden="hidden" id="crud-error" role="alert"></p>
                             <div class="d-flex gap-2 flex-wrap mt-4">
-                                <button class="btn btn-primary" type="submit">Registrar</button>
-                                <button class="btn btn-secondary" id="clear-form" type="button">Limpiar / Nuevo</button>
+                                <button class="btn btn-primary" type="submit" disabled="disabled">Registrar</button>
+                                <button class="btn btn-secondary" id="clear-form" type="button" disabled="disabled">Limpiar / Nuevo</button>
                             </div>
                         </form>
                     </section>
                 </div>
                 <div class="col-md-8">
                     <section aria-label="Listado de mesas" class="card p-4 records-panel">
-                        <!-- TABLA: registros de la demostración -->
+                        <!-- TABLA: registros -->
                         <div class="row g-3 mb-4">
                             <div class="field col-8 mb-3">
                                 <label class="form-label" for="search-records">Buscar registro</label>
@@ -112,14 +114,12 @@
         </main>
         <footer class="page-footer">
             <span>restaurApp · Gestión del restaurante</span>
-            <span>Datos de ejemplo guardados en este navegador</span>
+            <span>Acciones pendientes de habilitación</span>
         </footer>
     </div>
 
     <%@ include file="includes/avisos.jspf" %>
-    <!-- JavaScript de la demostración: los datos aún se guardan en el navegador. -->
     <script src="<%= ruta %>/assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
-    <script src="<%= ruta %>/assets/js/app.js"></script>
-    <script src="<%= ruta %>/assets/js/pedidos.js"></script>
+    <script src="<%= ruta %>/assets/js/comun.js?v=20261210-3"></script>
 </body>
 </html>

@@ -19,7 +19,6 @@
 </head>
 <body data-page="<%= pagina %>" data-context="<%= ruta %>" data-section="<%= tipo %>">
     <a class="skip-link" href="#main">Saltar al contenido</a>
-    <noscript><p class="alert alert-warning m-3">Activa JavaScript para utilizar la demostración.</p></noscript>
     <%@ include file="includes/menu.jspf" %>
     <div class="app-main">
         <%@ include file="includes/encabezado.jspf" %>
@@ -27,6 +26,9 @@
             <div class="page-heading">
                 <h1>Consultas</h1>
                 <p>Consulta los pedidos y revisa el consumo de cada mesa desde un mismo módulo.</p>
+            </div>
+            <div class="alert alert-info" role="status">
+                Este módulo todavía no está habilitado.
             </div>
             <nav class="nav nav-pills module-tabs mb-4" aria-label="Tipos de consulta">
                 <a class="nav-link <%= tipo.equals("pedidos") ? "active" : "" %>"
@@ -66,7 +68,7 @@
                     </select>
                 </div>
                 <div class="col-auto">
-                    <button class="btn btn-primary" type="submit">Consultar</button>
+                    <button class="btn btn-primary" type="submit" disabled="disabled">Consultar</button>
                 </div>
             </form>
             <p class="form-error alert alert-danger" hidden="hidden" id="filter-error" role="alert"></p>
@@ -103,7 +105,7 @@
                     <select class="form-select" id="consume-order" name="consume-order"></select>
                 </div>
                 <div class="col-auto">
-                    <button class="btn btn-primary" type="submit">Consultar consumo</button>
+                    <button class="btn btn-primary" type="submit" disabled="disabled">Consultar consumo</button>
                 </div>
             </form>
             <div id="consumption-content">
@@ -136,14 +138,12 @@
         </main>
         <footer class="page-footer">
             <span>restaurApp · Gestión del restaurante</span>
-            <span>Datos de ejemplo guardados en este navegador</span>
+            <span>Acciones pendientes de habilitación</span>
         </footer>
     </div>
 
     <%@ include file="includes/avisos.jspf" %>
-    <!-- JavaScript de la demostración: los datos aún se guardan en el navegador. -->
     <script src="<%= ruta %>/assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
-    <script src="<%= ruta %>/assets/js/app.js"></script>
-    <script src="<%= ruta %>/assets/js/pedidos.js"></script>
+    <script src="<%= ruta %>/assets/js/comun.js?v=20261210-3"></script>
 </body>
 </html>
