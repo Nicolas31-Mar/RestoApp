@@ -1,24 +1,57 @@
 <%@ page pageEncoding="UTF-8" %>
+<%@ page import="entidades.Usuario" %>
+<%
+    Usuario usuarioDelEncabezado =
+        (Usuario) session.getAttribute("usuario");
+
+    String nombreDelEncabezado = "Sin sesión";
+    String rolDelEncabezado = "";
+    String inicialesDelEncabezado = "--";
+
+    if (usuarioDelEncabezado != null) {
+        String nombresDelPersonal = usuarioDelEncabezado.getNombre() == null
+            ? "" : usuarioDelEncabezado.getNombre().trim();
+
+        String apellidosDelPersonal = usuarioDelEncabezado.getApellidos() == null
+            ? "" : usuarioDelEncabezado.getApellidos().trim();
+
+        nombreDelEncabezado = (nombresDelPersonal + " " + apellidosDelPersonal).trim();
+
+        rolDelEncabezado = usuarioDelEncabezado.getRol() == null
+            ? "" : usuarioDelEncabezado.getRol();
+
+        inicialesDelEncabezado =
+            (nombresDelPersonal.isEmpty() ? "" : nombresDelPersonal.substring(0, 1))
+            + (apellidosDelPersonal.isEmpty() ? "" : apellidosDelPersonal.substring(0, 1));
+
+        inicialesDelEncabezado = inicialesDelEncabezado.toUpperCase();
+    }
+
+    nombreDelEncabezado = nombreDelEncabezado
+        .replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
+
+    rolDelEncabezado = rolDelEncabezado
+        .replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
+
+    inicialesDelEncabezado = inicialesDelEncabezado
+        .replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
+%>
 <header class="topbar">
     <button aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menú" class="icon-button menu-toggle" data-toggle-menu="" type="button">
         <svg aria-hidden="true" class="icon">
-            <use href="<%= ruta %>/assets/img/icons.svg#menu">
-            </use>
+            <use href="<%= ruta %>/assets/img/icons.svg#menu"></use>
         </svg>
     </button>
     <div class="app-breadcrumb">
         <strong>Local principal</strong>
         <span aria-hidden="true">/</span>
-        <span>
-            <%= titulo %>
-        </span>
+        <span><%= titulo %></span>
     </div>
     <div class="user-menu">
-        <span class="demo-label">Demostración</span>
-        <span aria-hidden="true" class="avatar">AT</span>
+        <span aria-hidden="true" class="avatar"><%= inicialesDelEncabezado %></span>
         <div>
-            <strong>Ana Torres</strong>
-            <small>Administrador</small>
+            <strong><%= nombreDelEncabezado %></strong>
+            <small><%= rolDelEncabezado %></small>
         </div>
     </div>
 </header>

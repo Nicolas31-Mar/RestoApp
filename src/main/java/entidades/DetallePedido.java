@@ -8,6 +8,7 @@ public class DetallePedido {
     private int idPlato;
     private int cantidad;
     private BigDecimal precioUnitario;
+    private String nombrePlato;
 
     public DetallePedido() {
     }
@@ -57,5 +58,13 @@ public class DetallePedido {
 
     public void setPrecioUnitario(BigDecimal precioUnitario) {
         this.precioUnitario = precioUnitario;
+    }
+    
+    public String getNombrePlato() {
+        return nombrePlato;
+    }
+
+    public void setNombrePlato(String nombrePlato) {
+        this.nombrePlato = nombrePlato;
     }
 }

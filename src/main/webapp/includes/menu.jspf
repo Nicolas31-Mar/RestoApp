@@ -1,11 +1,11 @@
 <%@ page pageEncoding="UTF-8" %>
 <aside aria-label="Navegación principal" class="sidebar" id="sidebar">
-    <a aria-label="restaurApp, inicio" class="brand" href="<%= ruta %>/inicio.jsp">
+    <a aria-label="restaurApp, inicio" class="brand" href="<%= ruta %>/InicioServlet">
         restaur<span>App</span>
     </a>
     <p class="brand-caption">Gestión del restaurante</p>
     <nav aria-label="Módulos" class="nav nav-pills flex-column nav-list">
-        <a aria-current="<%= pagina.equals("inicio") ? "page" : "false" %>" class="nav-link <%= pagina.equals("inicio") ? "active" : "" %>" href="<%= ruta %>/inicio.jsp">
+        <a aria-current="<%= pagina.equals("inicio") ? "page" : "false" %>" class="nav-link <%= pagina.equals("inicio") ? "active" : "" %>" href="<%= ruta %>/InicioServlet">
             <svg aria-hidden="true" class="icon">
                 <use href="<%= ruta %>/assets/img/icons.svg#home">
                 </use>
@@ -33,7 +33,7 @@
             </svg>
             <span>Cocina y entrega</span>
         </a>
-        <a aria-current="<%= pagina.equals("cobro") ? "page" : "false" %>" class="nav-link <%= pagina.equals("cobro") ? "active" : "" %>" href="<%= ruta %>/cobro.jsp">
+        <a aria-current="<%= pagina.equals("cobro") ? "page" : "false" %>" class="nav-link <%= pagina.equals("cobro") ? "active" : "" %>" href="<%= ruta %>/PagoServlet">
             <svg aria-hidden="true" class="icon">
                 <use href="<%= ruta %>/assets/img/icons.svg#receipt">
                 </use>
