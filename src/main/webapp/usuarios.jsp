@@ -42,8 +42,15 @@
                        		<input type="hidden" id="accion" name="accion" value="registrar">
                             <input id="registro-id" name="id" type="hidden">
                             <div class="field mb-3">
-                                <label class="form-label" for="nombre">Nombre completo</label>
-                                <input class="form-control" id="nombre" maxlength="80" minlength="3" name="nombre" required="required" type="text" value="">
+                                <div class="mb-3">
+    							<label class="form-label" for="nombre">Nombre</label>
+    							<input class="form-control" id="nombre" maxlength="80" minlength="3" name="nombre" required type="text">
+								</div>
+
+								<div class="mb-3">
+   								<label class="form-label" for="apellidos">Apellidos</label>
+   						 		<input class="form-control" id="apellidos" maxlength="100" name="apellidos" required type="text">
+							</div>
                             </div>
                             <div class="field mb-3">
                                 <label class="form-label" for="email">Correo</label>
@@ -73,7 +80,7 @@
                             <p class="form-error alert alert-danger" hidden="hidden" id="crud-error" role="alert"></p>
                             <div class="d-flex gap-2 flex-wrap mt-4">
                                 <button class="btn btn-primary" id="btn-guardar" type="submit">Registrar</button>
-                                <button class="btn btn-secondary" id="clear-form" type="button" disabled="disabled">Limpiar / Nuevo</button>
+                                <button class="btn btn-secondary" id="clear-form" type="button"> Limpiar / Nuevo</button>
                             </div>
                         </form>
                     </section>
@@ -116,7 +123,12 @@
     <% if (usuarios != null && !usuarios.isEmpty()) {
         for (Usuario u : usuarios) { %>
 
-        <tr>
+        <tr class="registro-usuario"
+    		data-id="<%= u.getId() %>"
+   			 data-nombre="<%= u.getNombre() %>"
+    		data-apellidos="<%= u.getApellidos() %>"
+    		data-correo="<%= u.getCorreo() %>"
+    		data-activo="<%= u.isActivo() %>">
             <td><%= u.getId() %></td>
             <td><%= u.getNombre() %> <%= u.getApellidos() %></td>
             <td><%= u.getRol() %></td>
@@ -125,15 +137,16 @@
             </td>
             <td>
                 <button type="button"
-   				 class="btn btn-sm btn-secondary"
-    			onclick="editarUsuario(
-        			'<%= u.getId() %>',
-        			'<%= u.getNombre().replace("'", "\\'") %>',
-       			 	'<%= u.getCorreo() %>',
-        			'<%= u.getRol() %>',
-        			'<%= u.isActivo() %>'
-    				)">
-   				 	Editar
+        		class="btn btn-sm btn-secondary"
+        		onclick="editarUsuario(
+            	'<%= u.getId() %>',
+            	'<%= u.getNombre() %>',
+            	'<%= u.getApellidos() %>',
+            	'<%= u.getCorreo() %>',
+            	'<%= u.getRol() %>',
+            	'<%= u.isActivo() %>'
+        		)">
+    			Editar
 				</button>
             </td>
         </tr>
@@ -148,8 +161,7 @@
         </tr>
 
     <% } %>
-
-</tbody>
+							</tbody>
                             </table>
                         </div>
                         <p class="help-text">Selecciona «Editar» para cargar los datos en el formulario.</p>
@@ -164,28 +176,89 @@
         </footer>
     </div>
 		<script>
-			function editarUsuario(id, nombre, correo, rol, activo) {
-    		document.getElementById("registro-id").value = id;
-    		document.getElementById("nombre").value = nombre;
-    		document.getElementById("email").value = correo;
-    		document.getElementById("rol").value = rol;
-    		document.getElementById("activo").value = activo;
 
-    		document.getElementById("accion").value = "actualizar";
-   			document.getElementById("form-title").textContent = "Editar registro";
-    		document.getElementById("form-mode").textContent = "Edición";
-    		document.getElementById("btn-guardar").textContent = "Actualizar";
+		function editarUsuario(id, nombre, apellidos, correo, rol, activo) {
+		    document.getElementById("registro-id").value = id;
+		    document.getElementById("nombre").value = nombre;
+		    document.getElementById("apellidos").value = apellidos;
+		    document.getElementById("email").value = correo;
+		    document.getElementById("rol").value = rol;
+		    document.getElementById("activo").value = activo;
 
-    		document.getElementById("clave").required = false;
-    		document.getElementById("clave").value = "";
+		    document.getElementById("accion").value = "actualizar";
+		    document.getElementById("form-title").textContent = "Editar registro";
+		    document.getElementById("form-mode").textContent = "Edición";
+		    document.getElementById("btn-guardar").textContent = "Actualizar";
 
-    		document.getElementById("main").scrollIntoView({
-        	behavior: "smooth"
-    		});
+		    document.getElementById("clave").required = false;
+		    document.getElementById("clave").value = "";
+
+		    document.getElementById("main").scrollIntoView({
+		        behavior: "smooth"
+		    });
 		}
+
+		document.getElementById("clear-form").addEventListener("click", function() {
+
+		    document.getElementById("crud-form").reset();
+
+		    document.getElementById("registro-id").value = "";
+
+		    document.getElementById("accion").value = "registrar";
+		    document.getElementById("form-title").textContent = "Nuevo registro";
+		    document.getElementById("form-mode").textContent = "Alta";
+		    document.getElementById("btn-guardar").textContent = "Registrar";
+
+		    document.getElementById("clave").required = true;
+		    document.getElementById("clave").value = "";
+
+		});
+
+		const buscador = document.getElementById("search-records");
+		const filtroEstado = document.getElementById("filter-active");
+		const filas = document.querySelectorAll(".registro-usuario");
+		const contador = document.getElementById("record-count");
+
+		function filtrarUsuarios() {
+
+		    const texto = buscador.value.toLowerCase().trim();
+		    const estado = filtroEstado.value;
+
+		    let visibles = 0;
+
+		    filas.forEach(function(fila) {
+
+		        const id = fila.dataset.id.toLowerCase();
+		        const nombre = fila.dataset.nombre.toLowerCase();
+		        const apellidos = fila.dataset.apellidos.toLowerCase();
+		        const correo = fila.dataset.correo.toLowerCase();
+		        const activo = fila.dataset.activo;
+
+		        const coincideTexto =
+		            id.includes(texto) ||
+		            nombre.includes(texto) ||
+		            apellidos.includes(texto) ||
+		            correo.includes(texto);
+
+		        const coincideEstado =
+		            estado === "" || estado === activo;
+
+		        if (coincideTexto && coincideEstado) {
+		            fila.style.display = "";
+		            visibles++;
+		        } else {
+		            fila.style.display = "none";
+		        }
+		    });
+
+		    contador.textContent = visibles + " registros encontrados";
+		}
+
+		buscador.addEventListener("input", filtrarUsuarios);
+		filtroEstado.addEventListener("change", filtrarUsuarios);
+
+		filtrarUsuarios();
+
 		</script>
-    <%@ include file="includes/avisos.jspf" %>
-    <script src="<%= ruta %>/assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
-    <script src="<%= ruta %>/assets/js/comun.js?v=20261210-3"></script>
-</body>
-</html>
+		</body>
+		</html>
