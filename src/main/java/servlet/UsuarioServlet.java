@@ -104,7 +104,7 @@ public class UsuarioServlet extends HttpServlet {
         	String rol = request.getParameter("rol");
         	String password = request.getParameter("clave");
 
-        	String apellidos = "";
+        	String apellidos = request.getParameter("apellidos");
 
             Usuario usuario = new Usuario(
                     nombre, correo, apellidos, rol, true);
@@ -138,7 +138,7 @@ public class UsuarioServlet extends HttpServlet {
         String rol = request.getParameter("rol");
         String activoTexto = request.getParameter("activo");
 
-        String apellidos = "";
+        String apellidos = request.getParameter("apellidos");
 
         Usuario usuario = new Usuario(
                 nombre,
