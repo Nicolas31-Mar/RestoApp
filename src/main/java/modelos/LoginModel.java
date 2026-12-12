@@ -1,3 +1,4 @@
+
 package modelos;
 
 import java.sql.Connection;
@@ -9,64 +10,58 @@ import entidades.Usuario;
 import interfaces.LoginInterface;
 
 public class LoginModel implements LoginInterface {
-	
-	@Override
+
+    @Override
     public Usuario verificarLogin(String correo, String clave) {
 
+        if (correo == null || correo.trim().isEmpty()
+                || clave == null || clave.isEmpty()) {
+            return null;
+        }
+
         Usuario usuario = null;
-        Connection cn = null;
-        PreparedStatement ps = null;
-        ResultSet rs = null;
 
-        try {
-            cn = MysqlConexion.getConexion();
+        String sql = "SELECT u.id, p.nombre, p.apellidos, "
+                + "u.correo, u.password, r.nombre AS rol, u.activo "
+                + "FROM usuario AS u "
+                + "INNER JOIN persona AS p ON u.idPersona = p.id "
+                + "INNER JOIN rol AS r ON u.idRol = r.id "
+                + "WHERE u.correo = ? AND u.activo = 1";
 
-            String sql = "SELECT u.id, p.nombre, p.apellidos, "
-                    + "u.correo, r.nombre AS rol, u.activo "
-                    + "FROM usuario AS u "
-                    + "INNER JOIN persona AS p ON u.idPersona = p.id "
-                    + "INNER JOIN rol AS r ON u.idRol = r.id "
-                    + "WHERE u.correo = ? AND u.password = ? "
-                    + "AND u.activo = 1";
+        try (Connection cn = MysqlConexion.getConexion()) {
 
-            ps = cn.prepareStatement(sql);
+            if (cn == null) {
+                return null;
+            }
 
-            ps.setString(1, correo);
-            ps.setString(2, clave);
+            try (PreparedStatement ps = cn.prepareStatement(sql)) {
 
-            rs = ps.executeQuery();
+                ps.setString(1, correo.trim());
 
-            if (rs.next()) {
-                usuario = new Usuario();
+                try (ResultSet rs = ps.executeQuery()) {
 
-                usuario.setId(rs.getInt("id"));
-                usuario.setNombre(rs.getString("nombre"));
-                usuario.setApellidos(rs.getString("apellidos"));
-                usuario.setCorreo(rs.getString("correo"));
-                usuario.setRol(rs.getString("rol"));
-                usuario.setActivo(rs.getBoolean("activo"));
+                    if (rs.next()) {
+
+                        String passwordGuardada =
+                                rs.getString("password");
+
+                        if (clave.equals(passwordGuardada)) {
+
+                            usuario = new Usuario();
+
+                            usuario.setId(rs.getInt("id"));
+                            usuario.setNombre(rs.getString("nombre"));
+                            usuario.setApellidos(rs.getString("apellidos"));
+                            usuario.setCorreo(rs.getString("correo"));
+                            usuario.setRol(rs.getString("rol"));
+                            usuario.setActivo(rs.getBoolean("activo"));
+                        }
+                    }
+                }
             }
 
         } catch (Exception e) {
             e.printStackTrace();
-
-        } finally {
-            try {
-                if (rs != null) {
-                    rs.close();
-                }
-
-                if (ps != null) {
-                    ps.close();
-                }
-
-                if (cn != null) {
-                    cn.close();
-                }
-
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
         }
 
         return usuario;
