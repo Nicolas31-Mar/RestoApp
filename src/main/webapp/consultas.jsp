@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8" %>
+<%@ page import="java.util.List, entidades.PedidoVista" %>
 <%
     String ruta = request.getContextPath();
     String pagina = "consultas";
@@ -27,9 +28,11 @@
                 <h1>Consultas</h1>
                 <p>Consulta los pedidos y revisa el consumo de cada mesa desde un mismo módulo.</p>
             </div>
-            <div class="alert alert-info" role="status">
-                Este módulo todavía no está habilitado.
-            </div>
+           <% if ("consumo".equals(tipo)) { %>
+    <div class="alert alert-info" role="status">
+        La consulta de consumo por mesa todavía no está habilitada.
+    </div>
+<% } %>
             <nav class="nav nav-pills module-tabs mb-4" aria-label="Tipos de consulta">
                 <a class="nav-link <%= tipo.equals("pedidos") ? "active" : "" %>"
                    aria-current="<%= tipo.equals("pedidos") ? "page" : "false" %>"
@@ -40,7 +43,7 @@
             </nav>
             <% if (tipo.equals("pedidos")) { %>
             <!-- FORMULARIO -->
-            <form action="<%= ruta %>/consultas.jsp" class="row g-3 align-items-end mb-4 module-filter" id="filter-form" method="get" novalidate="novalidate">
+            <form action="<%= ruta %>/ConsultaPedidos" class="row g-3 align-items-end mb-4 module-filter" id="filter-form" method="get" >
                 <input type="hidden" name="tipo" value="pedidos">
                 <div class="field col-12 col-md-6 col-xl-3 mb-3">
                     <label class="form-label" for="desde">Desde</label>
@@ -68,7 +71,7 @@
                     </select>
                 </div>
                 <div class="col-auto">
-                    <button class="btn btn-primary" type="submit" disabled="disabled">Consultar</button>
+                  <button class="btn btn-primary" type="submit">Consultar</button>
                 </div>
             </form>
             <p class="form-error alert alert-danger" hidden="hidden" id="filter-error" role="alert"></p>
@@ -89,7 +92,33 @@
                             <th scope="col">Acción</th>
                         </tr>
                     </thead>
-                    <tbody id="query-orders"></tbody>
+                    <tbody id="query-orders">
+    <%
+        List<?> pedidosConsulta = (List<?>) request.getAttribute("pedidos");
+        if (pedidosConsulta != null && pedidosConsulta.isEmpty()) {
+    %>
+        <tr>
+            <td colspan="6">No se encontraron pedidos con esos filtros.</td>
+        </tr>
+    <%
+        } else if (pedidosConsulta != null) {
+            for (Object fila : pedidosConsulta) {
+                PedidoVista pedido = (PedidoVista) fila;
+    %>
+        <tr>
+            <td><%= pedido.getId() %></td>
+            <td><%= pedido.getFecha().format(
+                java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")) %></td>
+            <td><%= pedido.getNombreMesa().replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;") %></td>
+            <td><%= pedido.getEstado().replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;") %></td>
+            <td>S/ <%= pedido.getTotal().toPlainString() %></td>
+            <td>—</td>
+        </tr>
+    <%
+            }
+        }
+    %>
+</tbody>
                 </table>
             </div>
             <% } else { %>
