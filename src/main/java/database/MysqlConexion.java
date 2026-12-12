@@ -12,7 +12,7 @@ public class MysqlConexion {
         try {
             Class.forName("com.mysql.cj.jdbc.Driver").getConstructor().newInstance();
 
-            String url = "jdbc:mysql://localhost:3306/restaurapp";
+            String url = "jdbc:mysql://localhost:3307/restaurapp";
             String usr = "root";
             String pws = "";
 

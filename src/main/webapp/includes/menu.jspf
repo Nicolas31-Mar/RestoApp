@@ -54,7 +54,7 @@
             </svg>
             <span>Mesas</span>
         </a>
-        <a aria-current="<%= pagina.equals("usuarios") ? "page" : "false" %>" class="nav-link <%= pagina.equals("usuarios") ? "active" : "" %>" href="<%= ruta %>/usuarios.jsp">
+        <a aria-current="<%= pagina.equals("usuarios") ? "page" : "false" %>" class="nav-link <%= pagina.equals("usuarios") ? "active" : "" %>" href="<%= ruta %>/UsuarioServlet?accion=listar">
             <svg aria-hidden="true" class="icon">
                 <use href="<%= ruta %>/assets/img/icons.svg#user">
                 </use>

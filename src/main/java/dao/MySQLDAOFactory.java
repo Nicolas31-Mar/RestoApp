@@ -9,6 +9,9 @@ import modelos.PagoModel;
 import interfaces.InicioInterface;
 import modelos.InicioModel;
 
+import interfaces.UsuarioInterface;
+import modelos.UsuarioModel;
+
 public class MySQLDAOFactory extends DAOFactory {
 	
 	 @Override
@@ -25,4 +28,8 @@ public class MySQLDAOFactory extends DAOFactory {
 	 public InicioInterface getInicio() {
 	     return new InicioModel();
 	 }
+	    @Override
+	    public UsuarioInterface getUsuario() {
+	        return new UsuarioModel();
+	    }
 }

@@ -1,12 +1,12 @@
 package entidades;
 
 public class Usuario {
-    private int id;
-    private String nombre;
-    private String apellidos;
-    private String correo;
-    private String rol;
-    private boolean activo;
+	private int id;
+	private String nombre;
+	private String apellidos;
+	private String correo;
+	private String rol;
+	private boolean activo;
 
     public Usuario() {
     }
